@@ -20,15 +20,34 @@
 <div class="layout">
 <section class="panel">
  <div class="pad hero">
-  <div><div class="eyebrow">YOUR PRIVATE CIRCLE</div><h1 class="title">Stay together.<br>Explore freely.</h1><p class="muted">Know when your group gets separated. Find each other without interrupting the adventure.</p></div>
-  <div class="metric"><strong id="memberCount">4</strong><span class="tiny">CIRCLE MEMBERS</span><div style="height:12px"></div><strong id="awayCount">2</strong><span class="tiny">OUTSIDE BOUNDARY</span></div>
+  <div><div class="eyebrow">YOUR PRIVATE CIRCLE</div><h1 class="title">Explore freely.<br><span style="color:var(--mint)">Stay connected.</span></h1><div class="muted"><span id="circleName">Kurukshetra outing</span> · <span id="memberCount">4</span> members · Demo session</div></div>
+  <div class="metric"><div class="tiny">MEMBERS OUTSIDE</div><strong id="awayCount">2</strong><div class="tiny">your alert boundary</div></div>
  </div>
  <div class="mapwrap">
-  <div class="maptools"><div class="seg"><button class="active" id="mapTab">Map</button><button id="radarTab">Radar</button></div><div class="quick"><button id="toggleFence">◉ Boundary on</button><button id="simulate">↗ Simulate movement</button></div></div>
-  <div class="map" id="map"><div class="park"></div><div class="lake"></div><div class="road r1"></div><div class="road r2"></div><div class="road r3"></div><div class="geofence" id="fence"></div><div class="you-dot"></div><div class="you-label">YOU</div><div class="pin" id="pinA" style="left:55%;top:23%"><div class="bubble mint">A</div><div class="pinlabel">Aarav · 6 m</div></div><div class="pin" id="pinM" style="left:70%;top:34%"><div class="bubble amber">M</div><div class="pinlabel">Mira · 28 m</div></div><div class="pin" id="pinK" style="left:78%;top:73%"><div class="bubble violet">K</div><div class="pinlabel">Kabir · 64 m</div></div><div class="mapright"><button class="maptool" id="zoom">＋ Zoom</button><button class="maptool" id="recenter">◎ Recenter</button></div><div class="mapcaption">ILLUSTRATIVE MAP · SIMULATED POSITIONS</div></div>
+  <div class="maptools">
+   <div class="seg"><button class="active" id="mapTab">Map</button><button id="radarTab">Radar</button></div>
+   <div class="quick"><button id="recenter">◎ Recenter</button><button id="simulate">↗ Simulate movement</button></div>
+  </div>
+  <div class="map" id="map">
+   <div class="park"></div><div class="lake"></div><div class="road r1"></div><div class="road r2"></div><div class="road r3"></div>
+   <div class="geofence" id="fence"></div><div class="you-dot"></div><div class="you-label">YOU · HOST</div>
+   <div class="pin" id="pinA" style="left:28%;top:70%"><div class="bubble mint">A</div><div class="pinlabel">Aarav · 6 m</div></div>
+   <div class="pin" id="pinM" style="left:76%;top:20%"><div class="bubble amber">M</div><div class="pinlabel">Mira · 28 m</div></div>
+   <div class="pin" id="pinK" style="left:83%;top:76%"><div class="bubble violet">K</div><div class="pinlabel">Kabir · 64 m</div></div>
+   <div class="mapright"><button class="maptool" id="toggleFence">◉ Boundary on</button><button class="maptool" id="zoom">＋ Zoom</button></div>
+   <div class="mapcaption"><b style="color:var(--mint)">●</b> You &nbsp; <span style="color:var(--amber)">●</span> Outside boundary &nbsp; <span style="color:var(--mint)">●</span> Nearby</div>
+  </div>
   <div class="bottomgrid">
-   <div class="subcard"><div class="rangeRow"><b>Separation alert</b><span class="rangeVal" id="rangeValue">10 m</span></div><input type="range" id="radius" min="5" max="100" step="5" value="10"><div class="quick"><button data-radius="10" class="selected">10 m</button><button data-radius="25">25 m</button><button data-radius="50">50 m</button><button data-radius="100">100 m</button></div><p class="tiny">Choose how far apart your group can spread before alerts appear.</p></div>
-   <div class="subcard"><b>Alert preferences</b><p class="tiny">Choose what matters to your circle.</p><label class="tiny"><input type="checkbox" id="hostAlerts" checked> Host receives alerts</label><br><label class="tiny"><input type="checkbox" id="allAlerts"> Everyone receives alerts</label><br><label class="tiny"><input type="checkbox" id="quietMode"> Quiet mode</label></div>
+   <div class="subcard">
+    <div class="rangeRow"><div><div class="eyebrow">ALERT DISTANCE</div><div class="tiny">Alert when a member moves beyond</div></div><div class="rangeVal" id="rangeValue">10 m</div></div>
+    <input type="range" id="radius" min="10" max="100" step="5" value="10" aria-label="Alert distance">
+    <div class="quick"><button class="selected" data-radius="10">10 m</button><button data-radius="20">20 m</button><button data-radius="50">50 m</button><button data-radius="100">100 m</button></div>
+   </div>
+   <div class="subcard"><div class="eyebrow">SMART ALERTS</div><div class="tiny" style="margin:5px 0 10px">Choose your demo alert preferences.</div>
+    <label class="tiny"><input type="checkbox" id="hostAlerts" checked> Host receives alerts</label><br>
+    <label class="tiny"><input type="checkbox" id="allAlerts"> Everyone receives alerts</label><br>
+    <label class="tiny"><input type="checkbox" id="quietMode"> Quiet mode</label>
+   </div>
   </div>
   <div class="alertbox" id="alertBox"><span class="alerticon">⚠</span><div><b id="alertTitle">Mira is outside your circle.</b><div class="tiny" id="alertDetail" style="color:inherit">28 m away · Approximate demo distance.</div></div></div>
   <div class="tiny location-note" id="locationStatus">Map positions and distances are fictional demo data. Real GPS is not connected.</div>
